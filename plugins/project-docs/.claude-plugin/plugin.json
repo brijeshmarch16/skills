@@ -1,10 +1,16 @@
 {
   "name": "project-docs",
-  "description": "Module-based project planning docs: interview the client, generate a traceable spec, then review, approve and manage change requests.",
+  "description": "Asks about your project idea, writes a spec split into modules, then helps you review it, approve it and track client changes.",
   "version": "0.1.0",
   "author": {
     "name": "Brijeshkumar Yadav"
   },
   "repository": "https://github.com/brijeshmarch16/skills",
-  "keywords": ["requirements", "specification", "planning", "documentation", "change-requests"]
+  "keywords": [
+    "requirements",
+    "specification",
+    "planning",
+    "documentation",
+    "change-requests"
+  ]
 }

@@ -4,16 +4,22 @@
     "name": "Brijeshkumar Yadav"
   },
   "metadata": {
-    "description": "Claude Code skills for running software projects from idea to delivery."
+    "description": "Claude Code skills that help you plan software projects."
   },
   "plugins": [
     {
       "name": "project-docs",
       "source": "./plugins/project-docs",
-      "description": "Module-based project planning docs: interview the client, generate a traceable spec, then review, approve and manage change requests.",
+      "description": "Asks about your project idea, writes a spec split into modules, then helps you review it, approve it and track client changes.",
       "version": "0.1.0",
       "category": "productivity",
-      "keywords": ["requirements", "specification", "planning", "documentation", "change-requests"]
+      "keywords": [
+        "requirements",
+        "specification",
+        "planning",
+        "documentation",
+        "change-requests"
+      ]
     }
   ]
 }

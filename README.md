@@ -1,25 +1,25 @@
 # skills
 
-Claude Code skills for running software projects from a rough idea to a reviewed, traceable spec, and later through building and delivering it.
+Claude Code skills that help you plan a software project. You explain your idea, and Claude turns it into a clear spec you can review, approve and change over time.
 
-The repo is a [Claude Code plugin marketplace](https://docs.claude.com/en/docs/claude-code/plugins). Each folder in `plugins/` is a plugin you can install on its own.
+This repo is a [Claude Code plugin marketplace](https://docs.claude.com/en/docs/claude-code/plugins). Each folder in `plugins/` is one plugin, and you can install each one on its own.
 
 | Plugin | What it does |
 |--------|--------------|
-| [`project-docs`](plugins/project-docs) | Interviews you about a new project, generates a full module-based spec with stable IDs, then runs the review loop: open questions, approvals, audits and client change requests. |
+| [`project-docs`](plugins/project-docs) | Asks you about a new project, writes a full spec split into modules, then helps you review it: open questions, approvals, checks for gaps, and client change requests. |
 
 ## Install
 
-In Claude Code:
+Run these in Claude Code:
 
 ```
 /plugin marketplace add brijeshmarch16/skills
 /plugin install project-docs@brijeshmarch16-skills
 ```
 
-Restart Claude Code (or run `/reload-plugins`) and the skills are available as `project-docs:project-kickoff`, `project-docs:project-docs-review` and `project-docs:project-docs-system`.
+Then restart Claude Code or run `/reload-plugins`. You get three skills: `project-docs:project-kickoff`, `project-docs:project-docs-review` and `project-docs:project-docs-system`.
 
-To update later:
+To get the latest version later:
 
 ```
 /plugin marketplace update brijeshmarch16-skills
@@ -27,17 +27,19 @@ To update later:
 
 ## project-docs
 
-A markdown documentation system for planning software projects **before and during system design**. It scales from small apps to 50+ screens. Every item has a permanent ID and links to the items it affects, and every client request and change is recorded.
+project-docs keeps your project plan in markdown files inside a `docs/` folder. Use it before you start building and while you build. It works for a small app and for a big one with 50 or more screens.
+
+Each item in the plan has its own ID, and items point to each other by ID. Every client request and every change is written down.
 
 ### The three skills
 
-| Skill | Use when | What happens |
-|-------|----------|--------------|
-| `project-kickoff` | You say "new project" or explain an idea | **Intake:** captures your explanation verbatim, asks rounds of 3–5 questions, writes a one-page `understanding.md` for you to confirm. **Generate:** builds the full draft spec with assumptions and open questions marked. |
-| `project-docs-review` | You continue working on the docs | Modes: answer open questions, review a module, approve, audit for gaps, show status, improve the docs system from feedback. |
-| `project-docs-system` | Loaded by the other two | The core rules: folder structure, ID scheme, statuses, templates, change-request process, audit checklist. |
+| Skill | When to use it | What it does |
+|-------|----------------|--------------|
+| `project-kickoff` | You start a new project or explain a new idea | First it saves your words as you wrote them and asks a few questions at a time. Then it writes a one-page summary for you to check. After you agree, it writes the full first draft of the spec and lists what is still unclear. |
+| `project-docs-review` | You come back to work on the docs | It asks open questions, reviews one module at a time, approves parts you are happy with, checks for gaps, shows where things stand, and updates the skills from your feedback. |
+| `project-docs-system` | The other two load it for you | It holds the rules: folder layout, IDs, statuses, templates, the change request process and the gap checklist. |
 
-### What it generates
+### What it creates
 
 ```
 docs/
@@ -55,15 +57,19 @@ docs/
   06-change-requests/    CR log + one file per client request
 ```
 
-### Principles
+### How it works
 
-- **Everything has an ID.** For example `M-06` module, `F-06-03` feature, `BR-06-02` rule, `AC-F-06-03-01` acceptance criterion, `SCR-101` screen and `Q-031` open question. IDs are never reused. Removed items become `Deprecated`.
-- **Nothing is invented.** If something is unknown it's marked `TBD`. If it's a guess it's marked `Assumption`. Either way it gets an open question with suggested answers.
-- **Approved items are protected.** Changing them requires a change request with an impact analysis.
-- **Progress lives in files, not chat.** Any new session can continue from `docs/` alone.
-- **The system improves itself.** Friction you hit is logged as `SF-` feedback, and "improve the docs system" turns that feedback into skill edits.
+Every item has an ID. For example, `M-06` is a module, `F-06-03` a feature, `BR-06-02` a business rule, `AC-F-06-03-01` an acceptance test, `SCR-101` a screen and `Q-031` an open question. An ID is never used twice. If you remove an item, it is marked `Deprecated` instead of being deleted.
 
-### Typical session
+Claude does not guess. If it doesn't know something, it writes `TBD`. If it makes a guess, it marks it `Assumption`. Both get an open question with suggested answers for you to pick from.
+
+Once you approve a part, Claude can't change it quietly. A change needs a change request that lists everything it affects.
+
+All progress is saved in the files. You can close the chat and continue in a new session from `docs/` alone.
+
+The skills learn from use. When something in the process is missing or annoying, Claude writes it down as feedback. Later, you can ask it to "improve the docs system" and it turns that feedback into edits to the skills.
+
+### Example session
 
 ```
 > I want to build a quotation app for traders…        → project-kickoff (intake → generate)
@@ -74,18 +80,18 @@ docs/
 > where are we?                                        → Status mode
 ```
 
-## Developing these skills
+## Working on these skills
 
-To edit the skills and try them on a real project without pushing each time, add your local clone as the marketplace:
+If you want to change the skills and try them on a real project without pushing every time, add your local copy as the marketplace:
 
 ```
 /plugin marketplace add ~/path/to/skills
 /plugin install project-docs@brijeshmarch16-skills
 ```
 
-Edit `plugins/project-docs/skills/*/SKILL.md`, then run `/reload-plugins`. Commit and push when a change has proven itself.
+Edit `plugins/project-docs/skills/*/SKILL.md`, then run `/reload-plugins`. Commit and push once a change works well.
 
-## Roadmap
+## Planned
 
-- `docs-lint`: scripted quality gates (spec consistency, ready-to-build checks)
-- Build skill: one approved feature → tests named after its AC IDs → implementation → `Verified`
+- `docs-lint`: a script that checks the docs for broken IDs and missing tests, and tells you which features are ready to build.
+- A build skill: takes one approved feature, writes tests named after its acceptance test IDs, builds it, and marks it `Verified`.
