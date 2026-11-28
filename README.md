@@ -4,9 +4,13 @@ Claude Code skills that help you plan a software project. You explain your idea,
 
 This repo is a [Claude Code plugin marketplace](https://docs.claude.com/en/docs/claude-code/plugins). Each folder in `plugins/` is one plugin, and you can install each one on its own.
 
-| Plugin | What it does |
-|--------|--------------|
-| [`project-docs`](plugins/project-docs) | Asks you about a new project, writes a full spec split into modules, then helps you review it: open questions, approvals, checks for gaps, and client change requests. |
+Right now there is one plugin: [`project-docs`](plugins/project-docs).
+
+You tell Claude about the app you want to build. Claude asks you some questions, then writes the plan for the app: what it does, who uses it, and what each screen shows.
+
+After that, you go through the plan with Claude one part at a time. You answer the questions Claude still has and fix anything that is wrong. When a part looks right, you approve it.
+
+If your client asks for a change later, Claude writes it down first and shows you which parts of the plan it affects. Nothing changes until you say yes.
 
 ## Install
 
