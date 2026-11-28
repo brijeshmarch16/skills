@@ -1,25 +1,16 @@
 {
-  "name": "brijeshmarch16-skills",
+  "name": "brijeshmarch16",
   "owner": {
     "name": "Brijeshkumar Yadav"
   },
-  "metadata": {
-    "description": "Claude Code skills that help you plan software projects."
-  },
+  "description": "Brijeshkumar Yadav's Claude Code skills, as an installable plugin.",
   "plugins": [
     {
-      "name": "project-docs",
-      "source": "./plugins/project-docs",
-      "description": "Asks about your project idea, writes a spec split into modules, then helps you review it, approve it and track client changes.",
-      "version": "0.1.0",
+      "name": "brijeshmarch16-skills",
+      "source": "./",
+      "description": "Skills that help you plan a software project: Claude asks about your idea, writes the plan, and helps you review it and track client changes.",
       "category": "productivity",
-      "keywords": [
-        "requirements",
-        "specification",
-        "planning",
-        "documentation",
-        "change-requests"
-      ]
+      "keywords": ["planning", "requirements", "specification", "documentation", "change-requests"]
     }
   ]
 }

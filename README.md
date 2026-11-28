@@ -2,9 +2,7 @@
 
 Claude Code skills that help you plan a software project. You explain your idea, and Claude turns it into a clear spec you can review, approve and change over time.
 
-This repo is a [Claude Code plugin marketplace](https://docs.claude.com/en/docs/claude-code/plugins). Each folder in `plugins/` is one plugin, and you can install each one on its own.
-
-Right now there is one plugin: [`project-docs`](plugins/project-docs).
+All the skills come in one Claude Code plugin called `brijeshmarch16-skills`. The skills are grouped in folders by topic. Right now there is one topic, [`planning`](skills/planning).
 
 You tell Claude about the app you want to build. Claude asks you some questions, then writes the plan for the app: what it does, who uses it, and what each screen shows.
 
@@ -14,24 +12,34 @@ If your client asks for a change later, Claude writes it down first and shows yo
 
 ## Install
 
-Run these in Claude Code:
+Run this in Claude Code:
+
+```
+/plugin install brijeshmarch16-skills --marketplace brijeshmarch16/skills
+```
+
+On an older Claude Code, use two steps instead:
 
 ```
 /plugin marketplace add brijeshmarch16/skills
-/plugin install project-docs@brijeshmarch16-skills
+/plugin install brijeshmarch16-skills@brijeshmarch16
 ```
 
-Then restart Claude Code or run `/reload-plugins`. You get three skills: `project-docs:project-kickoff`, `project-docs:project-docs-review` and `project-docs:project-docs-system`.
+Then restart Claude Code or run `/reload-plugins`. You get these skills:
+
+- `brijeshmarch16-skills:project-kickoff`
+- `brijeshmarch16-skills:project-docs-review`
+- `brijeshmarch16-skills:project-docs-system`
 
 To get the latest version later:
 
 ```
-/plugin marketplace update brijeshmarch16-skills
+/plugin marketplace update brijeshmarch16
 ```
 
-## project-docs
+## Planning skills
 
-project-docs keeps your project plan in markdown files inside a `docs/` folder. Use it before you start building and while you build. It works for a small app and for a big one with 50 or more screens.
+These skills keep your project plan in markdown files inside a `docs/` folder. Use it before you start building and while you build. It works for a small app and for a big one with 50 or more screens.
 
 Each item in the plan has its own ID, and items point to each other by ID. Every client request and every change is written down.
 
@@ -90,10 +98,10 @@ If you want to change the skills and try them on a real project without pushing 
 
 ```
 /plugin marketplace add ~/path/to/skills
-/plugin install project-docs@brijeshmarch16-skills
+/plugin install brijeshmarch16-skills@brijeshmarch16
 ```
 
-Edit `plugins/project-docs/skills/*/SKILL.md`, then run `/reload-plugins`. Commit and push once a change works well.
+Edit `skills/planning/*/SKILL.md`, then run `/reload-plugins`. Commit and push once a change works well.
 
 ## Planned
 
