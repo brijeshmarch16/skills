@@ -1,15 +1,26 @@
 {
   "name": "brijeshmarch16-skills",
-  "version": "0.2.0",
-  "description": "Skills that help you plan a software project: Claude asks about your idea, writes the plan, and helps you review it and track client changes.",
+  "version": "0.3.0",
+  "description": "Engineering skills that help you plan a software project from idea to production.",
   "author": {
     "name": "Brijeshkumar Yadav"
   },
   "repository": "https://github.com/brijeshmarch16/skills",
-  "keywords": ["planning", "requirements", "specification", "documentation", "change-requests"],
+  "keywords": [
+    "planning",
+    "requirements",
+    "specification",
+    "change-requests",
+    "changelog",
+    "ui-design",
+    "tasks"
+  ],
   "skills": [
-    "./skills/planning/project-kickoff",
-    "./skills/planning/project-docs-review",
-    "./skills/planning/project-docs-system"
+    "./skills/project-docs-system",
+    "./skills/project-kickoff",
+    "./skills/project-docs-review",
+    "./skills/project-changelog",
+    "./skills/project-ui-design",
+    "./skills/project-tasks"
   ]
 }
