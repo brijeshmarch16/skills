@@ -75,8 +75,8 @@ Never ask the user to approve a written impact analysis, or to read spec files, 
 ### 3.3 Changelog, reviewed by the user
 1. Design approved → status `Approved` (who, when, their words) in the CR file and `cr-log.md`.
 2. Write the changelog lines this CR will add (§1 rules): what changes in the spec, in plain words, IDs first. One line per unit of work, for example:
-   - `- CR-005 approved: onboarding is a form only; the header preview stays in Settings.`
-   - `- SCR-002, FL-01-03: header preview removed; Log out moves under the form (CR-005).`
+   - `- CR-NNN approved: <title>.`
+   - `- SCR-NNN, FL-NN-NN: <what is added, removed or moved> (CR-NNN).`
 3. Show the lines and ask the user to review them. Fix them until they agree. This is the user's last check before the spec changes, so the lines must say everything the spec edit will do.
 
 ### 3.4 Update the spec
