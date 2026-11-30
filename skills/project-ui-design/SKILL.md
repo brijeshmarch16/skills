@@ -66,15 +66,17 @@ Keep one screen in review at a time. A problem found in an already approved scre
 
 ## 4. Fix mode
 
-For a problem or change in an approved design ("the login UI is wrong: image left, form right"), and for screens a CR marked `Needs update (CR-NNN)`.
+For a problem or change in an approved design ("the login UI is wrong: image left, form right"), and for a change request's design step (`project-changelog` §3.2).
 
-1. **Classify** (`project-docs-system` §4.12) and say it in one line. Only the look changes → continue here. A feature, field, action, state or rule changes → that part is a CR (`project-changelog`); the look part continues here after the CR is applied.
+**Show first, write after:** the canvas changes first; the user approves what they see; then the changelog line, which the user reviews; only then the docs.
+
+1. **Classify** (`project-docs-system` §4.12) and say it in one line. A feature, field, action, state or rule changes → it is also a CR: record it quietly (`project-changelog` §3.1) and keep going here. The design comes first either way.
 2. **Find what else it touches.** Does the same layout, component or token appear on other screens (e.g. login and signup share an auth layout)? Ask: *"Apply to SCR-004 too?"*
-3. **Fix** the artifact page(s). A change to a shared component or token → change it on the design system page first, then on every screen that uses it.
-4. Screen(s) → UI design `In review`; the user reviews → fix again or approve → `✅ Approved`.
-5. **Record only a new decision.** Ask: does the fix decide something the docs don't hold yet?
-   - **No** (a mistake fixed, spacing, alignment, polish on one screen, matching what's already decided) → nothing to write. The artifact's version history is the record.
-   - **Yes** (a new element such as an image, a new layout pattern or component, a rule for many screens) → write it where it belongs: a row in the screen's "Content shown", or the component/rule in `design-system.md`. Plus one changelog line (`project-changelog`): `- SCR-001, SCR-004 UI: split layout, image left, form right.`
-6. A screen fixed for a CR: History row `UI updated for CR-NNN`; tell `project-changelog` so the CR can close.
-7. Tasks exist for the screen (`05-delivery/tasks/`) and the fix changes what must be built → the task → `Needs update`; re-plan it with `project-tasks`.
-8. Offer a commit when files changed: `SCR-001 UI fix: <what>`.
+3. **Fix** the artifact page(s). A change to a shared component or token → change it on the design system page first, then on every screen that uses it. Unsure which way to go → put 2–3 options on the canvas and let the user pick; remove the ones not picked.
+4. Screen(s) → UI design `In review`; the user reviews on the canvas → fix again or approve.
+5. **After approval, the changelog.** Does the change decide something the docs don't hold yet?
+   - **No** (a mistake fixed, spacing, alignment, polish, matching what's already decided) → nothing to write. The artifact's version history is the record. Screen → `✅ Approved`.
+   - **Yes** (a new element, layout pattern or component, a rule for many screens, or a CR) → write the changelog line(s) (`project-changelog` §1; a CR: §3.3), show them, and let the user review them.
+6. **Changelog agreed, then the docs:** the screen's "Content shown", the component/rule in `design-system.md`, or the CR's spec changes (`project-changelog` §3.4). Screen → `✅ Approved`, History row.
+7. Tasks exist for the screen (`05-delivery/tasks/`) and the change alters what must be built → the task → `Needs update`; re-plan it with `project-tasks`.
+8. Offer one commit when files changed: `SCR-001 UI fix: <what>` (or `CR-NNN: <title>`).
