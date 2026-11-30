@@ -44,7 +44,7 @@ Turns approved screen docs into approved screen designs, one at a time, all buil
 **Order:** the navigation map's main path first (login → onboarding → home → the core action's screens), then the remaining modules in roadmap build order. Write the order into `design-system.md` → "UI design order".
 
 For each screen:
-1. Read its `SCR-` file and every ID it links (features, flows, rules, ACs, entities).
+1. Read its `SCR-` file, including its acceptance criteria, and every ID it links (features, flows, rules, entities).
 2. Gaps that block the design (missing field, unclear action, missing state) → ask the user. An answer that changes the approved screen doc is a CR (`project-changelog`).
 3. Add the screen to its module's page `M-NN <Module>` in the same artifact (create the page if missing), stacked below the module's other screens under an `SCR-NNN <Name>` title, using only design-system tokens and components:
    - Desktop and phone frames

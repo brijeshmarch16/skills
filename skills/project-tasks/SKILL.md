@@ -7,7 +7,7 @@ description: "Turn the approved spec, screen designs and ADRs into small, ordere
 
 Turns the finished spec and designs into tasks small enough to build, test and commit in one sitting. Each task carries everything a builder needs, so nothing has to be decided again while building.
 
-**First:** load `project-docs-system`. Read `05-delivery/roadmap.md`, `04-decisions/` (stack ADRs), `01-data/` (entities), every module README, `rules.md` and `acceptance-criteria.md`, and `03-design/screen-inventory.md`.
+**First:** load `project-docs-system`. Read `05-delivery/roadmap.md`, `04-decisions/` (stack ADRs), `01-data/` (entities), every module README and `rules.md`, the screen files (they hold the acceptance criteria), and `03-design/screen-inventory.md`.
 **Gate:** Phase **UI design** finished: every MVP screen's UI design `✅ Approved`. If not met, list what's missing and ask whether to start anyway.
 
 ---
@@ -20,7 +20,7 @@ Make **vertical slices**: each task delivers one thing a user can do, through ev
 2. Then follow the roadmap build order. One task per Must feature, or per flow when a feature is big. Split until each task is **S** (≤ ½ day) or **M** (≤ 1 day); split an **L** again.
 3. Shoulds and Coulds for this release come after all Musts of their module.
 
-**Done when** every MVP Must feature and every one of its ACs is covered by exactly one task, and every task depends only on earlier tasks.
+**Done when** every MVP Must feature and every one of its ACs is covered by exactly one task (an AC copied to several screens counts once), and every task depends only on earlier tasks.
 
 ## 2. Fill each task
 

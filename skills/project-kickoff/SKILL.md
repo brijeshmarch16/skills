@@ -97,8 +97,8 @@ For every module:
 1. `README.md`: features (`F-`) with MoSCoW priority and release.
 2. `flows.md`: a happy-path flow for every **Must** feature, plus obvious error paths.
 3. `rules.md`: rules the user mentioned + obvious ones (marked `Assumption`).
-4. `acceptance-criteria.md`: ≥ 1 Happy + ≥ 1 Failure per Must feature.
-5. Screens: list every screen the flows need in `03-design/screen-inventory.md` with status `Draft`. Create screen files **only for MVP screens**, with the header table and purpose filled; detail sections are left for review.
+4. Screens: list every screen the flows need in `03-design/screen-inventory.md` with status `Draft`. Create screen files **only for MVP screens**, with the header table and purpose filled; detail sections are left for review.
+5. Acceptance criteria: in each MVP screen file, ≥ 1 Happy + ≥ 1 Failure per Must feature it covers (an AC used by several screens is copied to each).
 
 ### B4. Mark what's uncertain
 - Anything guessed → `Assumption` inline + an open question to confirm it.
