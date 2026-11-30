@@ -43,7 +43,11 @@
 |------|---------------|
 
 ## Acceptance criteria
--
+> Given / When / Then. Every Must feature on this screen: ≥ 1 Happy + ≥ 1 Failure.
+
+### F-NN-01 — [Feature]
+| ID | Given | When | Then | Type | Status |
+|----|-------|------|------|------|--------|
 
 ## History
 | Date | Change | Ref |

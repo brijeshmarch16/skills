@@ -26,7 +26,7 @@ Templates live in [`templates/`](templates/). Read a template only when you crea
 
 1. **Global vs module.** Whole-product items live in `00-project`, `01-data`, `03-design`, `04-decisions`. Module items live in that module's folder.
 2. **Everything has an ID.** IDs are permanent: never reuse or renumber. Removed items become `Deprecated`, never deleted.
-3. **Everything is linked.** Screens → features, flows, rules. Features → acceptance criteria. Tasks → features, ACs, screens, tables. CRs → everything they affect. Questions → what they block.
+3. **Everything is linked.** Screens → features, flows, rules, and their acceptance criteria (full rows in the screen file; an AC used by several screens is copied to each). Tasks → features, ACs, screens, tables. CRs → everything they affect. Questions → what they block.
 4. **Every change is recorded** in `CHANGELOG.md` the `project-changelog` way. A client request gets a `CR-` file (their words) before anything else changes. Order for anything the user can see: design on the canvas → user approves it → changelog lines → user reviews them → spec updated.
 5. **Unknowns stay visible.** Unknown → `TBD` + an open question. A guess → `Assumption` + an open question to confirm it. Business rules, prices, limits and legal requirements come from the user.
 6. **One question list.** All open questions live in `/docs/open-questions.md`. Other files only reference `Q-` IDs.
@@ -56,7 +56,7 @@ Templates live in [`templates/`](templates/). Read a template only when you crea
     data-model-overview.md (data-model-overview) · /entities/E-NN-<name>.md (entity)
   /02-modules/M-NN-<name>
     README.md (module-readme) · flows.md (flows) · rules.md (rules)
-    acceptance-criteria.md (acceptance-criteria) · /screens/SCR-NNN-<name>.md (screen)
+    /screens/SCR-NNN-<name>.md (screen; holds that screen's acceptance criteria)
   /03-design
     screen-inventory.md (screen-inventory) · navigation-map.md (navigation-map)
     shared-components.md (shared-components) · design-system.md (design-system)
@@ -135,7 +135,8 @@ Whoever changes a status re-checks the gate and updates **Phase** the moment it 
 ### 4.3 Add or edit an item
 1. Correct file + next free ID; use the template.
 2. **Update every linked place:**
-   - Feature → module README table; `acceptance-criteria.md` (≥ 1 Happy, ≥ 1 Failure); scope overview if MVP changes
+   - Feature → module README table; ACs in every screen file that covers it (≥ 1 Happy, ≥ 1 Failure); scope overview if MVP changes
+   - AC → every screen that covers its feature, same row in each; a change edits every copy
    - Flow → `flows.md` index; every screen used exists in `screen-inventory.md`
    - Rule → `rules.md`; referenced from the flow step / screen
    - Entity → `data-model-overview.md`; file in `/entities`; tasks that list it
@@ -176,7 +177,8 @@ For new input from the **user / product owner**.
 
 ### 4.9 Audit
 Report as a table (Issue · File · ID · Suggested fix), grouped by severity; fix only what the user approves.
-- [ ] Every Must feature: ≥ 1 Happy + ≥ 1 Failure AC
+- [ ] Every Must feature: ≥ 1 Happy + ≥ 1 Failure AC on its screens
+- [ ] An AC copied to several screens is identical in each
 - [ ] Every Must feature on ≥ 1 screen
 - [ ] Every flow step maps to an existing screen; every screen maps to ≥ 1 feature or flow
 - [ ] Module screen files ↔ `screen-inventory.md` match

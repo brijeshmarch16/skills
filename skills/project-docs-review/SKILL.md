@@ -62,7 +62,7 @@ Spec approved needs all four (docs-system §3 gate). A module approved while a g
 
 ## 2. Review mode
 
-Review **one unit at a time**: a global doc, the data model, or one module (README + flows + rules + ACs + screens).
+Review **one unit at a time**: a global doc, the data model, or one module (README + flows + rules + screens with their ACs).
 
 1. Set the unit `In review` (and Phase `In review` if it was `Generated`).
 2. Present a short summary, not the whole file. Use tables for features, rules, screens.
@@ -73,7 +73,7 @@ Review **one unit at a time**: a global doc, the data model, or one module (READ
 4. Ask the user: confirm, correct, or add. Apply changes as in Questions mode.
 5. When the unit has no High open questions left, suggest approving it.
 
-**Modules with many screens:** README → flows → rules → ACs first, then screens in batches of ~5.
+**Modules with many screens:** README → flows → rules first, then screens (with their ACs) in batches of ~5.
 
 ## 3. Approve mode
 
