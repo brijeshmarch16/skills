@@ -27,7 +27,7 @@
 |----|------|---------|-----------------|
 
 ### Designed screens and tasks affected
-> UI pages and build tasks that already exist for the affected items. On approval each goes to `Needs update (CR-NNN)`.
+> UI pages and build tasks that already exist for the affected items. Pages are redesigned first and approved on the canvas (`project-changelog` §3.2); tasks go to `Needs update (CR-NNN)` when the spec is updated.
 
 | Item | Kind (UI page / task) | Current status | What must change |
 |------|-----------------------------|----------------|------------------|

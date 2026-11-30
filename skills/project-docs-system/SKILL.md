@@ -27,7 +27,7 @@ Templates live in [`templates/`](templates/). Read a template only when you crea
 1. **Global vs module.** Whole-product items live in `00-project`, `01-data`, `03-design`, `04-decisions`. Module items live in that module's folder.
 2. **Everything has an ID.** IDs are permanent: never reuse or renumber. Removed items become `Deprecated`, never deleted.
 3. **Everything is linked.** Screens → features, flows, rules. Features → acceptance criteria. Tasks → features, ACs, screens, tables. CRs → everything they affect. Questions → what they block.
-4. **Every change is recorded** in `CHANGELOG.md` the `project-changelog` way. A client request gets a `CR-` file before anything else changes.
+4. **Every change is recorded** in `CHANGELOG.md` the `project-changelog` way. A client request gets a `CR-` file (their words) before anything else changes. Order for anything the user can see: design on the canvas → user approves it → changelog lines → user reviews them → spec updated.
 5. **Unknowns stay visible.** Unknown → `TBD` + an open question. A guess → `Assumption` + an open question to confirm it. Business rules, prices, limits and legal requirements come from the user.
 6. **One question list.** All open questions live in `/docs/open-questions.md`. Other files only reference `Q-` IDs.
 7. **Approved items are protected.** An item marked `✅ Approved` changes only through a CR (`project-changelog`) or the user's explicit instruction.
