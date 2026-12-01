@@ -29,8 +29,8 @@ Read the top of `CHANGELOG.md`; the format is in template `changelog`.
 1. **Heading:** today's `## YYYY-MM-DD — spec vX.Y`. If today's heading already exists, add to it; otherwise add a new one at the top.
 2. **Group** under `### Added` · `Changed` · `Deprecated` · `Answered` · `Approved` · `Decided` · `Fixed` (only the groups you use, in that order).
 3. **One line per item**, IDs first, one plain sentence, ≤ ~120 characters, ending with the ref in brackets:
-   - `- SCR-040 UI approved.`
-   - `- F-06-01, SCR-100: "This financial year" filter added (CR-004).`
+   - `- SCR-03-001 UI approved.`
+   - `- F-06-01, SCR-06-001: "This financial year" filter added (CR-004).`
    - `- Q-031, Q-033, Q-034 answered: GST shown per line; rounding to 2 decimals.`
 4. **One line per unit of work**, not per file: a Questions round is one `Answered` line; approving a module is one `Approved` line; applying a CR is one `Changed` line pointing at the CR.
 5. File names are left out: the IDs lead to the files.
@@ -76,7 +76,7 @@ Never ask the user to approve a written impact analysis, or to read spec files, 
 1. Design approved → status `Approved` (who, when, their words) in the CR file and `cr-log.md`.
 2. Write the changelog lines this CR will add (§1 rules): what changes in the spec, in plain words, IDs first. One line per unit of work, for example:
    - `- CR-NNN approved: <title>.`
-   - `- SCR-NNN, FL-NN-NN: <what is added, removed or moved> (CR-NNN).`
+   - `- SCR-NN-NNN, FL-NN-NN: <what is added, removed or moved> (CR-NNN).`
 3. Show the lines and ask the user to review them. Fix them until they agree. This is the user's last check before the spec changes, so the lines must say everything the spec edit will do.
 
 ### 3.4 Update the spec

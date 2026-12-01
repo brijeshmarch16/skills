@@ -86,7 +86,7 @@ Goal: build the full draft so the user can review it piece by piece. Work throug
 From `understanding.md` and `IS-001`:
 - `01-problem.md`: problem statement, core action, objectives
 - `02-users-roles.md`: roles (`R-`), can / cannot lists, first permission matrix
-- `03-scope-overview.md`: modules (`M-`), MVP includes, out of scope, screen ID blocks
+- `03-scope-overview.md`: modules (`M-`), MVP includes, out of scope, screen ID prefix per module (`SCR-<module>-`)
 - `04-constraints.md`: scale, platforms, tech preferences, deadline, first risks
 - `05-integrations.md`: integrations mentioned or clearly needed
 - `06-glossary.md`: key domain terms the user used

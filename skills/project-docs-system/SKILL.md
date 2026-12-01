@@ -56,7 +56,7 @@ Templates live in [`templates/`](templates/). Read a template only when you crea
     data-model-overview.md (data-model-overview) · /entities/E-NN-<name>.md (entity)
   /02-modules/M-NN-<name>
     README.md (module-readme) · flows.md (flows) · rules.md (rules)
-    /screens/SCR-NNN-<name>.md (screen; holds that screen's acceptance criteria)
+    /screens/SCR-NN-NNN-<name>.md (screen; holds that screen's acceptance criteria)
   /03-design
     screen-inventory.md (screen-inventory) · navigation-map.md (navigation-map)
     shared-components.md (shared-components) · design-system.md (design-system)
@@ -70,7 +70,7 @@ Templates live in [`templates/`](templates/). Read a template only when you crea
 
 The name in brackets is the template: `templates/<name>.md`. Later-phase files (`design-system.md`, `tasks/`) are created by the skill that owns that phase, not at kickoff.
 
-**File naming:** lowercase, hyphen-separated: `SCR-014-booking-details.md`, `M-03-payments/`.
+**File naming:** lowercase, hyphen-separated: `SCR-03-002-booking-details.md`, `M-03-payments/`.
 
 ---
 
@@ -86,7 +86,7 @@ The name in brackets is the template: `templates/<name>.md`. Later-phase files (
 | `E-` | Entity | `E-NN` | `E-03` Booking |
 | `INT-` | Integration | `INT-NN` | `INT-01` |
 | `AC-` | Acceptance criterion | `AC-<feature>-<NN>` | `AC-F-02-03-01` |
-| `SCR-` | Screen | `SCR-NNN` | `SCR-014` |
+| `SCR-` | Screen | `SCR-<module>-<NNN>` | `SCR-03-002` |
 | `ADR-` | Decision | `ADR-NNN` | `ADR-002` |
 | `CR-` | Change request | `CR-NNN` | `CR-007` |
 | `Q-` | Open question | `Q-NNN` (global) | `Q-031` |
@@ -95,7 +95,7 @@ The name in brackets is the template: `templates/<name>.md`. Later-phase files (
 | `IS-` | Intake session | `IS-NNN` | `IS-002` |
 | `T-` | Build task | `T-NNN` | `T-014` |
 
-- Reserve screen blocks per module (M-01 → 001–019, M-02 → 020–039 …).
+- Screen IDs start at 001 inside each module (`SCR-01-001`, `SCR-02-001` …). Numbers are never reused; a removed screen keeps its ID.
 - Find the next free ID by reading the existing files.
 
 **Doc / item status:** `Draft` → `In review` → `✅ Approved` · `Deprecated`
@@ -197,10 +197,10 @@ Report as a table (Issue · File · ID · Suggested fix), grouped by severity; f
 When the user says a template, question or step is missing, useless or annoying (or you notice one), add an `SF-NNN` row to `_meta/system-feedback.md` and carry on with the project. Changes to the skills themselves happen in `project-docs-review` → "improve the system".
 
 ### 4.11 Commit rhythm
-When the repo is a git repo, after each finished unit (a review round, an approval, a CR, a screen, a task list) offer one commit. Message: `<IDs> <what happened>`, e.g. `SCR-040 UI approved; SCR-042 UI in review`. Commit only when the user agrees, or has said to always commit.
+When the repo is a git repo, after each finished unit (a review round, an approval, a CR, a screen, a task list) offer one commit. Message: `<IDs> <what happened>`, e.g. `SCR-03-001 UI approved; SCR-03-003 UI in review`. Commit only when the user agrees, or has said to always commit.
 
 ### 4.12 Classify feedback
-When the user reports a problem or asks for a change, decide its kind first and say it in one line ("Design fix on SCR-001, no spec change"). The user can correct the kind.
+When the user reports a problem or asks for a change, decide its kind first and say it in one line ("Design fix on SCR-01-001, no spec change"). The user can correct the kind.
 
 | Kind | Test | Goes to |
 |------|------|---------|

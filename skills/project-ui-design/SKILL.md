@@ -34,7 +34,7 @@ Every step below that says **record** means all of these, in this order:
 | Changelog line | `project-changelog` §1 |
 | Offer one commit | messages below |
 
-Commit messages: `Design system approved` · `SCR-NNN UI approved; SCR-MMM UI in review` · `SCR-NNN UI fix: <what>` · `CR-NNN: <title>`.
+Commit messages: `Design system approved` · `SCR-NN-NNN UI approved; SCR-NN-MMM UI in review` · `SCR-NN-NNN UI fix: <what>` · `CR-NNN: <title>`.
 
 ---
 
@@ -64,7 +64,7 @@ Commit messages: `Design system approved` · `SCR-NNN UI approved; SCR-MMM UI in
 For each screen:
 1. Read its `SCR-` file, including its acceptance criteria, and every ID it links (features, flows, rules, entities).
 2. Gaps that block the design (missing field, unclear action, missing state) → ask the user. An answer that changes the approved screen doc is a CR (`project-changelog`).
-3. Add the screen to its module's page `M-NN <Module>` in the same artifact (create the page if missing), below the module's other screens under an `SCR-NNN <Name>` title, using only design-system tokens and components:
+3. Add the screen to its module's page `M-NN <Module>` in the same artifact (create the page if missing), below the module's other screens under an `SCR-NN-NNN <Name>` title, using only design-system tokens and components:
    - Desktop and phone frames
    - Exactly the states the screen doc lists, each in its own frame
    - Real-looking sample data from the domain (the client's products, names, amounts)
@@ -93,7 +93,7 @@ For a problem or change in an approved design ("the login UI is wrong: image lef
 **Show first, write after:** the canvas changes first and the user approves what they see; the docs change only after that.
 
 1. **Classify** (`project-docs-system` §4.12) and say it in one line. A feature, field, action, state or rule changes → it is also a CR: record it quietly (`project-changelog` §3.1) and continue here.
-2. **Find the blast radius.** Does the same layout, component or token appear on other screens (e.g. login and signup share an auth layout)? Ask: *"Apply to SCR-NNN too?"*
+2. **Find the blast radius.** Does the same layout, component or token appear on other screens (e.g. login and signup share an auth layout)? Ask: *"Apply to SCR-NN-NNN too?"*
 3. **Fix the canvas.** A shared component or token → change it on the design system page first, then on every screen that uses it. Unsure which way to go → put 2–3 options on the canvas, let the user pick, remove the rest.
 4. **Review.** Every changed screen → `In review`; they are reviewed together as one review. The user approves, asks for changes (back to 3) or rejects.
 5. **Close out:**
