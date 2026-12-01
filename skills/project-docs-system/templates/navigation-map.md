@@ -1,8 +1,8 @@
 # Navigation Map
 
 ```
-SCR-001 Login
-  └── SCR-002 Dashboard
+SCR-01-001 Login
+  └── SCR-02-001 Dashboard
 ```
 
 ## Entry points per role

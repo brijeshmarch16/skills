@@ -1,7 +1,7 @@
 # Screen Inventory
 
 ## Summary
-| Module | ID block | Total | MVP | Later |
+| Module | Screen IDs | Total | MVP | Later |
 |--------|----------|-------|-----|-------|
 
 ## All screens

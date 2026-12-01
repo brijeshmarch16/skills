@@ -1,4 +1,4 @@
-# SCR-NNN — [Screen name]
+# SCR-NN-NNN — [Screen name]
 
 | Field | Value |
 |-------|-------|
