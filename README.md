@@ -26,6 +26,27 @@ kickoff → docs-review → ui-design → tasks
 
 `project-docs-system` holds the shared rules and templates. The other skills load it for you.
 
+## What you get
+
+A `/docs` folder in your repo. It is plain markdown, so any session can pick up where the last one stopped.
+
+```
+docs/
+  open-questions.md          every unanswered question, one list
+  CHANGELOG.md               every change to the spec, newest first
+  00-project/                problem, users, scope, constraints, glossary
+  01-data/entities/          one file per table
+  02-modules/M-01-auth/
+    flows.md                 step-by-step user flows
+    rules.md                 business rules
+    screens/SCR-01-001.md    one file per screen, with its acceptance criteria
+  03-design/                 design system
+  04-decisions/              ADR-001 stack, ADR-002 auth, one reason per tool
+  06-change-requests/        client requests, in their own words
+```
+
+Every item has a permanent ID (feature, rule, screen, question, change request) and links to what it affects. Nothing is guessed: an unknown becomes an open question, and an approved item changes only through a change request.
+
 ## Develop locally
 
 ```
