@@ -8,7 +8,14 @@ claude plugin marketplace add brijeshmarch16/skills
 claude plugin install brijeshmarch16-skills@brijeshmarch16
 ```
 
-To update later: `claude plugin marketplace update brijeshmarch16`
+To update later, refresh the marketplace, then update the plugin and restart Claude Code:
+
+```
+claude plugin marketplace update brijeshmarch16
+claude plugin update brijeshmarch16-skills@brijeshmarch16
+```
+
+If you installed with `--scope project`, add that flag to the update command and run it from the folder where you installed it.
 
 ## Skills
 
